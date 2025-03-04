@@ -1,0 +1,86 @@
+/* General Styling */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f8fdf7;
+  color: #263a2b;
+}
+
+/* Navbar */
+.navbar {
+  padding: 10px;
+  background-color: #064635 !important;
+}
+
+/* Profile Wrapper */
+.profile-wrapper {
+  padding: 30px;
+}
+
+/* Sidebar */
+.profile-sidebar {
+  text-align: center;
+  background: #c2deba !important;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Image */
+.profile-pic {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.profile-role {
+  font-size: 18px;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.profile-rating {
+  font-size: 18px;
+  color: #e7b429;
+}
+
+/* Buttons */
+.btn-outline-success {
+  border-color: #2e7d32;
+  color: #2e7d32;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.btn-outline-success:hover {
+  background-color: #2e7d32;
+  color: white;
+}
+
+/* Social Media */
+.social-icons a {
+  font-size: 20px;
+  color: #2e7d32;
+  border: 2px solid #2e7d32;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: 0.3s;
+  margin-right: 10px;
+}
+
+.social-icons a:hover {
+  background-color: #2e7d32;
+  color: white;
+}
+/* Left align text in information section */
+.card p {
+  text-align: left;
+}
