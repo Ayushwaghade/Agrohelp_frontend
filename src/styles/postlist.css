@@ -29,4 +29,5 @@
 .post-image {
   width: 110vh;
   padding: 20px;
+  border-radius: 20px;
 }

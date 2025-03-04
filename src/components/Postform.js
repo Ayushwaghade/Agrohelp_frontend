@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 const PostForm = ({ onPostCreated }) => {
   const [formData, setFormData] = useState({
@@ -46,25 +47,47 @@ const PostForm = ({ onPostCreated }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="post-form">
-      <input
-        type="text"
-        name="title"
-        placeholder="Title"
-        value={formData.title}
-        onChange={handleChange}
-        required
-      />
-      <textarea
-        name="description"
-        placeholder="Description"
-        value={formData.description}
-        onChange={handleChange}
-        required
-      ></textarea>
-      <input type="file" accept="image/*" onChange={handleImageChange} />
-      <button type="submit">Post</button>
-    </form>
+    <div className="container mt-4">
+      <div className="card shadow-sm">
+        <div className="card-body">
+          <h5 className="card-title text-center">Create a Post</h5>
+          <form onSubmit={handleSubmit}>
+            <div className="mb-3">
+              <input
+                type="text"
+                name="title"
+                className="form-control"
+                placeholder="Title"
+                value={formData.title}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <textarea
+                name="description"
+                className="form-control"
+                placeholder="Description"
+                value={formData.description}
+                onChange={handleChange}
+                required
+              ></textarea>
+            </div>
+            <div className="mb-3">
+              <input
+                type="file"
+                className="form-control"
+                accept="image/*"
+                onChange={handleImageChange}
+              />
+            </div>
+            <button type="submit" className="btn btn-success w-100">
+              Post
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 };
 

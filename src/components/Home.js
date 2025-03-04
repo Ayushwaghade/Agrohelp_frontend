@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import { useLocation } from "react-router-dom";
@@ -6,7 +6,7 @@ import "../styles/home.css";
 import PostForm from "./Postform";
 import PostList from "./PostList";
 const HomePage = () => {
-  const [refresh, setRefresh] = useState(false);
+  // const [refresh, setRefresh] = useState(false);
   const location = useLocation();
   return (
     <>

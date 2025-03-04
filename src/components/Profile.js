@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../styles/profile.css";
-import profilePic from "../assets/farmer-image.jpg"; // Import profile image
+import profilePic from "../assets/farmer-image.jpg";
 
 const Profile = () => {
   const [user, setUser] = useState({
@@ -42,7 +42,10 @@ const Profile = () => {
       {/* Navbar with Back and Logout buttons */}
       <nav className="navbar navbar-light bg-darkgreen">
         <div className="container d-flex justify-content-between">
-          <button className="btn btn-outline-light" onClick={() => window.history.back()}>
+          <button
+            className="btn btn-outline-light"
+            onClick={() => window.history.back()}
+          >
             <i className="bi bi-arrow-left"></i> Back
           </button>
           <button className="btn btn-danger">
@@ -55,8 +58,15 @@ const Profile = () => {
       <div className="container mt-4">
         <div className="row profile-wrapper">
           {/* Sidebar Profile Section */}
-          <div className="col-md-3 profile-sidebar" style={{ backgroundColor: "#c2deba" }}>
-            <img src={user.profileImage} alt="Profile" className="profile-pic" />
+          <div
+            className="col-md-3 profile-sidebar"
+            style={{ backgroundColor: "#c2deba" }}
+          >
+            <img
+              src={user.profileImage}
+              alt="Profile"
+              className="profile-pic"
+            />
             <h4 className="profile-title">{user.name}</h4>
             <p className="profile-role">{user.role}</p>
             <p className="profile-rating">⭐ {user.level}</p>
@@ -68,42 +78,100 @@ const Profile = () => {
             <div className="card p-4 mb-4 shadow-sm">
               <div className="d-flex justify-content-between align-items-center">
                 <h3 className="mb-3">INFORMATION</h3>
-                <button className="btn btn-outline-primary" onClick={handleEditToggle}>
+                <button
+                  className="btn btn-outline-primary"
+                  onClick={handleEditToggle}
+                >
                   {isEditing ? "Save" : "Edit"}
                 </button>
               </div>
               <div className="row">
                 <div className="col-md-6">
-                  <p><strong>Phone No:</strong> {user.phone}</p>
-                  <p><strong>Age:</strong> {user.age}</p>
-                  <p><strong>District:</strong> {user.district}</p>
+                  <p>
+                    <strong>Phone No:</strong> {user.phone}
+                  </p>
+                  <p>
+                    <strong>Age:</strong> {user.age}
+                  </p>
+                  <p>
+                    <strong>District:</strong> {user.district}
+                  </p>
                 </div>
                 <div className="col-md-6">
-                  <p><strong>Email:</strong> {user.email}</p>
-                  <p><strong>State:</strong> {user.state}</p>
-                  <p><strong>Address:</strong> {user.address}</p>
+                  <p>
+                    <strong>Email:</strong> {user.email}
+                  </p>
+                  <p>
+                    <strong>State:</strong> {user.state}
+                  </p>
+                  <p>
+                    <strong>Address:</strong> {user.address}
+                  </p>
                 </div>
               </div>
 
               {/* Editable Fields */}
               <div className="row">
                 <div className="col-md-6">
-                  <p><strong>Bio:</strong> {isEditing ? (
-                    <textarea className="form-control" name="bio" value={editedUser.bio} onChange={handleChange} />
-                  ) : user.bio}</p>
+                  <p>
+                    <strong>Bio:</strong>{" "}
+                    {isEditing ? (
+                      <textarea
+                        className="form-control"
+                        name="bio"
+                        value={editedUser.bio}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.bio
+                    )}
+                  </p>
 
-                  <p><strong>Farmer Land (Hectares):</strong> {isEditing ? (
-                    <input type="text" className="form-control" name="landSize" value={editedUser.landSize} onChange={handleChange} />
-                  ) : user.landSize}</p>
+                  <p>
+                    <strong>Farmer Land (Hectares):</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="landSize"
+                        value={editedUser.landSize}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.landSize
+                    )}
+                  </p>
                 </div>
                 <div className="col-md-6">
-                  <p><strong>Type of Cultivation:</strong> {isEditing ? (
-                    <input type="text" className="form-control" name="cultivationType" value={editedUser.cultivationType} onChange={handleChange} />
-                  ) : user.cultivationType}</p>
+                  <p>
+                    <strong>Type of Cultivation:</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="cultivationType"
+                        value={editedUser.cultivationType}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.cultivationType
+                    )}
+                  </p>
 
-                  <p><strong>Type of Soil:</strong> {isEditing ? (
-                    <input type="text" className="form-control" name="soilType" value={editedUser.soilType} onChange={handleChange} />
-                  ) : user.soilType}</p>
+                  <p>
+                    <strong>Type of Soil:</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="soilType"
+                        value={editedUser.soilType}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.soilType
+                    )}
+                  </p>
                 </div>
               </div>
             </div>
@@ -112,7 +180,10 @@ const Profile = () => {
             <div className="card p-4 mb-4 shadow-sm">
               <h3 className="mb-3">YOUR ACTIVITY</h3>
               <h5>Which fertilizer is produced in summer?</h5>
-              <p><strong>Ans:</strong> Slow-Release Fertilizer is better in summer.</p>
+              <p>
+                <strong>Ans:</strong> Slow-Release Fertilizer is better in
+                summer.
+              </p>
               <button className="btn btn-outline-success">Ask Problem?</button>
             </div>
 
@@ -120,9 +191,15 @@ const Profile = () => {
             <div className="card p-4 shadow-sm">
               <h3 className="mb-3">SOCIAL MEDIA</h3>
               <div className="d-flex gap-3">
-                <a href="#" className="btn btn-outline-primary"><i className="bi bi-facebook"></i></a>
-                <a href="#" className="btn btn-outline-info"><i className="bi bi-twitter"></i></a>
-                <a href="#" className="btn btn-outline-danger"><i className="bi bi-instagram"></i></a>
+                <a href="/facebook" className="btn btn-outline-primary">
+                  <i className="bi bi-facebook"></i>
+                </a>
+                <a href="/twitter" className="btn btn-outline-info">
+                  <i className="bi bi-twitter"></i>
+                </a>
+                <a href="/insta" className="btn btn-outline-danger">
+                  <i className="bi bi-instagram"></i>
+                </a>
               </div>
             </div>
           </div>

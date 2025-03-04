@@ -57,7 +57,7 @@ const Register = () => {
               thrives!
             </p>
           </div>
-          <img className="farmer-pic" src={logo}></img>
+          <img alt="farmer logo" className="farmer-pic" src={logo}></img>
         </div>
         <div className="auth-container">
           <div className="auth-card-register">
