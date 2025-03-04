@@ -1,0 +1,323 @@
+/* ==================== General Styles ==================== 
+*/
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* ==================== Navbar ==================== */
+.navbar {
+  background-color: #4caf50;
+  padding: 10px;
+  color: white;
+  text-align: center;
+}
+
+/* ==================== Main Layout ==================== */
+.main-container {
+  display: flex;
+}
+
+/* ==================== Sidebar ==================== */
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background-color: #dff5d3; /* Light green */
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding-top: 20px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+/* Sidebar Logo */
+.logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo img {
+  width: 70px;
+}
+
+/* Sidebar Navigation */
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links li {
+  text-align: left;
+}
+
+.nav-links li a {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: black;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+/* Active Link */
+.nav-links li .active {
+  background-color: #007f1b; /* Dark green */
+  color: white;
+}
+
+/* Hover Effect */
+.nav-links li a:hover {
+  background-color: #2e7d32; /* Medium green */
+  color: white;
+}
+
+/* ==================== Home Page ==================== */
+.home-container {
+  margin-left: 270px; /* Prevents sidebar overlap */
+  padding: 20px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+/* Search Button */
+.search-btn {
+  padding: 10px 20px;
+  border: 2px solid green;
+  background: none;
+  cursor: pointer;
+}
+
+/* Problem Post & News Section */
+.problem-post,
+.news-section {
+  background: #f9f9f9;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+/* Vote Button */
+.vote-btn {
+  background: lightgreen;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* ==================== Signup Page ==================== */
+.signup-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+/* Signup Left Section */
+/* Signup Left Section */
+.signup-left {
+  width: calc(100% - 250px); /* Adjust width considering the sidebar */
+  background-color: #2f7d32;
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: row; /* Image on the left, text on the right */
+  align-items: center; /* Align content vertically */
+}
+
+/* Left Side (Image) */
+.farmer-image {
+  width: 40%;
+  max-width: 300px;
+}
+
+/* Right Side (Text Content) */
+.signup-left-content {
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.signup-left-content h1 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.signup-left-content p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Signup Right Section */
+.signup-right {
+  width: 50%;
+  background-color: #d0eac1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.signup-right h2 {
+  color: #1c7334;
+}
+
+/* Signup Form */
+.signup-right form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-right form input[name="password"] {
+  margin-bottom: 15px; /* Adjust space before the button */
+}
+/* ==================== Buttons ==================== */
+.button {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #45a049;
+}
+
+/* Green Button */
+.btn-green {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-green:hover {
+  background-color: #218838;
+}
+/*===========Profile==========*/
+/* Main container with 3 sections */
+.profile-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Left Sidebar (Navigation) */
+.left-sidebar {
+  width: 18%;
+  background-color: #e6ffe6;
+  padding: 20px;
+  text-align: left;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+}
+
+/* Sidebar links */
+.left-sidebar nav a {
+  display: block;
+  text-decoration: none;
+  color: black;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.left-sidebar nav a:hover {
+  background-color: #007b00;
+  color: white;
+  border-radius: 5px;
+}
+
+/* Middle Sidebar (Profile Overview) */
+.middle-sidebar {
+  width: 20%;
+  background-color: #dfffd8;
+  padding: 20px;
+  text-align: center;
+  height: 100vh;
+  position: fixed;
+  left: 18%;
+  top: 0;
+  overflow-y: auto;
+}
+
+/* Profile Picture */
+.profile-picture {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* Main Content (Profile Information Section) */
+.profile-content {
+  width: 62%;
+  margin: 0 auto;
+  padding: 30px;
+  margin-left: 38%;
+}
+
+/* Profile Information Section */
+.info-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.info-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Grid layout for profile details */
+.info-grid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-column {
+  width: 48%;
+}
+
+/* Activity section */
+.activity-section {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.ask-problem-btn {
+  background-color: #007b00;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ask-problem-btn:hover {
+  background-color: #005500;
+}

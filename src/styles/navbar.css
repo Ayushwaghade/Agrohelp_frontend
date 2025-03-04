@@ -1,0 +1,14 @@
+a {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: white;
+  text-decoration: none;
+}
+button {
+  background-color: red;
+  border-radius: 5px;
+  box-shadow: none;
+  padding: 5px;
+  color: white;
+  border: none;
+}
