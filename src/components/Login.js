@@ -22,16 +22,20 @@ const Login = () => {
         body: JSON.stringify(formData),
       });
 
+      const data = await response.json(); // Parse response JSON
+
       if (response.ok) {
-        alert("Login successful! Redirecting to homepage...");
-        localStorage.setItem("token", response.token);
+        alert(data.userId);
+        localStorage.setItem("token", data.token); // Store token
+        localStorage.setItem("user_id", data.userId); // Store user ID
+
         navigate("/"); // Redirect to Home page
       } else {
-        alert("Invalid email or password. Please try again.");
+        alert(data.message || "Invalid email or password. Please try again.");
       }
     } catch (error) {
       console.error("Error:", error);
-      alert("Something went wrong.");
+      alert("Something went wrong. Please try again later.");
     }
   };
 

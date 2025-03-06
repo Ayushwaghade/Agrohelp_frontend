@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom"; // Import useNavigate
+import { useNavigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/auth.css";
 import Navbar from "./Navbar";
@@ -10,35 +10,44 @@ const Register = () => {
     name: "",
     email: "",
     password: "",
-    role: "farmer", // Changed from "userType" to "role" to match backend
+    role: "farmer",
   });
 
-  const navigate = useNavigate(); // Initialize navigate function
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
-    console.log("Sending Data:", formData); // Debugging log
-
     e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters long.");
+      setLoading(false);
+      return;
+    }
 
     try {
       const response = await fetch("http://localhost:5000/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData), // Send formData directly
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Registration failed");
-
       alert("Registration successful");
       navigate("/login");
     } catch (error) {
       console.error("Registration error:", error);
-      alert(error.message);
+      setError(error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -57,27 +66,33 @@ const Register = () => {
               thrives!
             </p>
           </div>
-          <img alt="farmer logo" className="farmer-pic" src={logo}></img>
+          <img alt="farmer logo" className="farmer-pic" src={logo} />
         </div>
+
         <div className="auth-container">
           <div className="auth-card-register">
             <h2>Register</h2>
+            {error && <div className="alert alert-danger">{error}</div>}
+
             <form onSubmit={handleSubmit}>
               <div className="mb-3">
-                <label>Name</label>
+                <label htmlFor="name">Name</label>
                 <input
                   type="text"
+                  id="name"
                   name="name"
                   className="form-control"
                   value={formData.name}
                   onChange={handleChange}
                   required
+                  autoFocus
                 />
               </div>
               <div className="mb-3">
-                <label>Email</label>
+                <label htmlFor="email">Email</label>
                 <input
                   type="email"
+                  id="email"
                   name="email"
                   className="form-control"
                   value={formData.email}
@@ -86,9 +101,10 @@ const Register = () => {
                 />
               </div>
               <div className="mb-3">
-                <label>Password</label>
+                <label htmlFor="password">Password</label>
                 <input
                   type="password"
+                  id="password"
                   name="password"
                   className="form-control"
                   value={formData.password}
@@ -97,9 +113,10 @@ const Register = () => {
                 />
               </div>
               <div className="mb-3">
-                <label>User Type</label>
+                <label htmlFor="role">User Type</label>
                 <select
-                  name="role" // Changed from "userType" to "role" to match backend
+                  id="role"
+                  name="role"
                   className="form-control"
                   value={formData.role}
                   onChange={handleChange}
@@ -108,8 +125,12 @@ const Register = () => {
                   <option value="wholesaler">Wholesaler</option>
                 </select>
               </div>
-              <button type="submit" className="btn btn-success">
-                Register
+              <button
+                type="submit"
+                className="btn btn-success"
+                disabled={loading}
+              >
+                {loading ? "Registering..." : "Register"}
               </button>
             </form>
           </div>

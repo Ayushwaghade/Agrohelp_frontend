@@ -5,7 +5,7 @@ import Register from "./components/Register";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Home from "./components/Home";
 import Profile from "./components/Profile";
-
+import PostDetail from "./components/PostDetail";
 const App = () => {
   return (
     <Router>
@@ -16,6 +16,7 @@ const App = () => {
           <Route path="/register" element={<Register />} />
           <Route path="/" element={<Home />} />
           <Route path="/postproblem" element={<Home />} />
+          <Route path="/post/:id" element={<PostDetail />} />
         </Routes>
       </div>
     </Router>
