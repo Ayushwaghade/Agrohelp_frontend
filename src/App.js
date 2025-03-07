@@ -7,6 +7,7 @@ import Home from "./components/Home";
 import Profile from "./components/Profile";
 import PostDetail from "./components/PostDetail";
 import PredictDisease from "./components/PredictDisease";
+import Cropopedia from "./components/Cropopedia";
 const App = () => {
   return (
     <Router>
@@ -17,7 +18,8 @@ const App = () => {
           <Route path="/register" element={<Register />} />
           <Route path="/" element={<Home />} />
           <Route path="/postproblem" element={<Home />} />
-          <Route path="/cropdoc" element={<PredictDisease />} />
+          <Route path="/cropdoc" element={<Home />} />
+          <Route path="/cropopedia" element={<Home />} />
           <Route path="/post/:id" element={<PostDetail />} />
         </Routes>
       </div>

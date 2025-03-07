@@ -29,7 +29,11 @@ const Sidebar = () => {
             CropDoc
           </NavLink>
         </li>
-
+        <li>
+          <NavLink to="/cropopedia" activeclass="active">
+            Cropopedia
+          </NavLink>
+        </li>
         <li>
           <NavLink to="/contact" activeclass="active">
             Contact Us
