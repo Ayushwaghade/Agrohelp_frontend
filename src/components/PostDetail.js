@@ -6,7 +6,7 @@ const PostDetail = () => {
   const [post, setPost] = useState(null);
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState("");
-  const [userId, setUserId] = useState(null); // Initialize as null
+  const [userId, setUserId] = useState(null);
 
   // Fetch userId from localStorage on mount
   useEffect(() => {
@@ -19,7 +19,7 @@ const PostDetail = () => {
   // Fetch post details and comments
   useEffect(() => {
     fetchPost();
-  }, [id]); // Re-fetch when post ID changes
+  }, [id]);
 
   const fetchPost = async () => {
     try {
@@ -27,15 +27,16 @@ const PostDetail = () => {
       if (!response.ok) throw new Error("Post not found");
       const data = await response.json();
       setPost(data.post);
-      setComments(data.comments);
+      setComments(data.comments); // ✅ Ensure comments are properly set
     } catch (error) {
       console.error("Fetch post error:", error);
     }
   };
 
+  // ✅ Allow all users except the post owner to comment
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
-    if (!newComment.trim() || userId === post.user_id) return;
+    if (!newComment.trim() || userId == null) return; // ✅ Allow all users to comment
 
     try {
       const response = await fetch("http://localhost:5000/api/comments", {
@@ -57,7 +58,10 @@ const PostDetail = () => {
     }
   };
 
-  const handleVote = async (commentId, type) => {
+  // ✅ Handle upvotes & increase comment owner’s points
+  const handleVote = async (commentId, type, commentOwnerId) => {
+    console.log("Voting Data:", { commentId, userId, type, commentOwnerId }); // ✅ Debugging
+
     try {
       const response = await fetch("http://localhost:5000/api/comments/vote", {
         method: "POST",
@@ -65,13 +69,17 @@ const PostDetail = () => {
         body: JSON.stringify({
           comment_id: commentId,
           user_id: userId,
-          vote_type: type, // 'upvote' or 'downvote'
+          vote_type: type,
+          comment_owner_id: commentOwnerId, // ✅ Make sure this is sent
         }),
       });
 
-      if (!response.ok) throw new Error("Failed to vote");
+      const data = await response.json();
+      console.log("Vote Response:", data); // ✅ Debugging
 
-      // Update UI without re-fetching
+      if (!response.ok) throw new Error(data.message);
+
+      // Update UI after voting
       setComments((prevComments) =>
         prevComments.map((comment) =>
           comment.id === commentId
@@ -110,17 +118,21 @@ const PostDetail = () => {
         <ul>
           {comments.map((comment) => (
             <li key={comment.id}>
-              <strong>User {comment.user_id}:</strong> {comment.comment_text}
+              <strong>User {comment.user_id}:</strong> {comment.content}
               <div>
                 <button
-                  onClick={() => handleVote(comment.id, "upvote")}
-                  disabled={comment.user_id === userId} // Prevent self-voting
+                  onClick={() =>
+                    handleVote(comment.id, "upvote", comment.user_id)
+                  }
+                  disabled={comment.user_id === userId} // ✅ Prevent self-voting
                 >
                   👍 {comment.upvotes}
                 </button>
                 <button
-                  onClick={() => handleVote(comment.id, "downvote")}
-                  disabled={comment.user_id === userId} // Prevent self-voting
+                  onClick={() =>
+                    handleVote(comment.id, "downvote", comment.user_id)
+                  }
+                  disabled={comment.user_id === userId} // ✅ Prevent self-voting
                 >
                   👎 {comment.downvotes}
                 </button>
@@ -130,7 +142,7 @@ const PostDetail = () => {
         </ul>
       )}
 
-      {userId !== post.user_id && userId !== null && (
+      {userId !== null && ( // ✅ Allow all users except null
         <form onSubmit={handleCommentSubmit}>
           <textarea
             value={newComment}

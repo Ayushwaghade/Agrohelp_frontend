@@ -25,6 +25,12 @@ const Sidebar = () => {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/cropdoc" activeclass="active">
+            CropDoc
+          </NavLink>
+        </li>
+
+        <li>
           <NavLink to="/contact" activeclass="active">
             Contact Us
           </NavLink>
