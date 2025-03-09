@@ -1,35 +1,63 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { useParams } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../styles/profile.css";
-import profilePic from "../assets/farmer-image.jpg";
+import defaultProfilePic from "../assets/farmer-image.jpg";
 
 const Profile = () => {
-  const [user, setUser] = useState({
-    name: "Bharat Ganeshpure",
-    phone: "9322152765",
-    age: "40 years",
-    district: "Pune",
-    email: "bharatganeshpure@gmail.com",
-    state: "Maharashtra",
-    address:
-      "Datta Mandir Chowk, Row House No. 4, Lunked Garden, Satyam Marg, Viman Nagar, Pune, Maharashtra 411014, India",
-    level: "3.3",
-    role: "Farmer",
-    profileImage: profilePic,
-    bio: "Passionate about organic farming and sustainable agriculture.",
-    landSize: "5 hectares",
-    cultivationType: "Mixed Farming",
-    soilType: "Loamy Soil",
-  });
-
+  const { userId } = useParams();
+  const loggedInUserId = localStorage.getItem("user_id"); // Get the logged-in user ID
+  const [user, setUser] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [editedUser, setEditedUser] = useState(user);
+  const [editedUser, setEditedUser] = useState(null);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [previewImage, setPreviewImage] = useState(null);
+
+  useEffect(() => {
+    if (!userId) {
+      console.error("No user ID provided");
+      return;
+    }
+
+    axios
+      .get(`http://localhost:5000/api/profile/${userId}`)
+      .then((response) => {
+        setUser(response.data);
+        setEditedUser(response.data);
+        setPreviewImage(response.data.profile_image || defaultProfilePic);
+      })
+      .catch((error) => console.error("Error fetching user profile:", error));
+  }, [userId]);
 
   const handleEditToggle = () => {
     setIsEditing(!isEditing);
+
     if (isEditing) {
-      setUser(editedUser); // Save changes when clicking 'Save'
+      const formData = new FormData();
+      formData.append("name", editedUser.name);
+      formData.append("phone", editedUser.phone);
+      formData.append("address", editedUser.address);
+      formData.append("district", editedUser.district);
+      formData.append("state", editedUser.state);
+      formData.append("age", editedUser.age);
+      formData.append("bio", editedUser.bio);
+      formData.append("land_size", editedUser.land_size);
+      formData.append("cultivation_type", editedUser.cultivation_type);
+      formData.append("soil_type", editedUser.soil_type);
+      if (selectedImage) {
+        formData.append("profile_image", selectedImage);
+      }
+
+      axios
+        .put(`http://localhost:5000/api/profile/${userId}`, formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        })
+        .then(() => {
+          setUser({ ...editedUser, profile_image: previewImage });
+        })
+        .catch((error) => console.error("Error updating profile:", error));
     }
   };
 
@@ -37,9 +65,18 @@ const Profile = () => {
     setEditedUser({ ...editedUser, [e.target.name]: e.target.value });
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setSelectedImage(file);
+      setPreviewImage(URL.createObjectURL(file)); // Show preview
+    }
+  };
+
+  if (!user) return <div>Loading...</div>;
+
   return (
     <>
-      {/* Navbar with Back and Logout buttons */}
       <nav className="navbar navbar-light bg-darkgreen">
         <div className="container d-flex justify-content-between">
           <button
@@ -54,154 +91,211 @@ const Profile = () => {
         </div>
       </nav>
 
-      {/* Profile Section */}
       <div className="container mt-4">
         <div className="row profile-wrapper">
-          {/* Sidebar Profile Section */}
           <div
             className="col-md-3 profile-sidebar"
             style={{ backgroundColor: "#c2deba" }}
           >
-            <img
-              src={user.profileImage}
-              alt="Profile"
-              className="profile-pic"
-            />
-            <h4 className="profile-title">{user.name}</h4>
+            <div className="profile-pic-container">
+              {/* <img src={previewImage} alt="Profile" className="profile-pic" /> */}
+              <img
+                src={user.profile_image ? user.profile_image : { previewImage }}
+                alt="Profile"
+                className="profile-pic"
+              />
+
+              {isEditing && (
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="form-control mt-2"
+                  onChange={handleImageChange}
+                />
+              )}
+            </div>
+
+            <h4 className="profile-title">
+              {isEditing ? (
+                <input
+                  type="text"
+                  className="form-control text-center"
+                  name="name"
+                  value={editedUser.name || ""}
+                  onChange={handleChange}
+                />
+              ) : (
+                user.name
+              )}
+            </h4>
             <p className="profile-role">{user.role}</p>
-            <p className="profile-rating">⭐ {user.level}</p>
+
+            {loggedInUserId === userId && (
+              <button
+                className="btn btn-outline-primary mt-3"
+                onClick={handleEditToggle}
+              >
+                {isEditing ? "Save Profile" : "Edit Profile"}
+              </button>
+            )}
           </div>
 
-          {/* Main Content */}
           <div className="col-md-9 profile-main">
-            {/* Information Section */}
             <div className="card p-4 mb-4 shadow-sm">
-              <div className="d-flex justify-content-between align-items-center">
-                <h3 className="mb-3">INFORMATION</h3>
-                <button
-                  className="btn btn-outline-primary"
-                  onClick={handleEditToggle}
-                >
-                  {isEditing ? "Save" : "Edit"}
-                </button>
-              </div>
+              <h3>INFORMATION</h3>
+
               <div className="row">
                 <div className="col-md-6">
                   <p>
-                    <strong>Phone No:</strong> {user.phone}
+                    <strong>Phone No:</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="phone"
+                        value={editedUser.phone || ""}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.phone
+                    )}
                   </p>
                   <p>
-                    <strong>Age:</strong> {user.age}
+                    <strong>Age:</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="age"
+                        value={editedUser.age || ""}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.age
+                    )}
                   </p>
                   <p>
-                    <strong>District:</strong> {user.district}
+                    <strong>District:</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="district"
+                        value={editedUser.district || ""}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.district
+                    )}
+                  </p>
+                  <p>
+                    <strong>State:</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="state"
+                        value={editedUser.state || ""}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.state
+                    )}
                   </p>
                 </div>
+
                 <div className="col-md-6">
                   <p>
                     <strong>Email:</strong> {user.email}
                   </p>
                   <p>
-                    <strong>State:</strong> {user.state}
+                    <strong>Address:</strong>{" "}
+                    {isEditing ? (
+                      <textarea
+                        className="form-control"
+                        name="address"
+                        value={editedUser.address || ""}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.address
+                    )}
                   </p>
-                  <p>
-                    <strong>Address:</strong> {user.address}
-                  </p>
-                </div>
-              </div>
-
-              {/* Editable Fields */}
-              <div className="row">
-                <div className="col-md-6">
                   <p>
                     <strong>Bio:</strong>{" "}
                     {isEditing ? (
                       <textarea
                         className="form-control"
                         name="bio"
-                        value={editedUser.bio}
+                        value={editedUser.bio || ""}
                         onChange={handleChange}
                       />
                     ) : (
-                      user.bio
+                      user.bio || "No bio available"
                     )}
                   </p>
-
+                </div>
+              </div>
+            </div>
+            {/* Farming Details */}
+            <div className="card p-4 mb-4 shadow-sm">
+              <h3>Farming Details</h3>
+              <div className="row">
+                <div className="col-md-6">
                   <p>
-                    <strong>Farmer Land (Hectares):</strong>{" "}
+                    <strong>Land Size:</strong>{" "}
                     {isEditing ? (
                       <input
                         type="text"
                         className="form-control"
-                        name="landSize"
-                        value={editedUser.landSize}
+                        name="land_size"
+                        value={editedUser.land_size || ""}
                         onChange={handleChange}
                       />
                     ) : (
-                      user.landSize
+                      user.land_size || "Not provided"
+                    )}
+                  </p>
+                  <p>
+                    <strong>Cultivation Type:</strong>{" "}
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="form-control"
+                        name="cultivation_type"
+                        value={editedUser.cultivation_type || ""}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      user.cultivation_type || "Not provided"
                     )}
                   </p>
                 </div>
                 <div className="col-md-6">
                   <p>
-                    <strong>Type of Cultivation:</strong>{" "}
+                    <strong>Soil Type:</strong>{" "}
                     {isEditing ? (
                       <input
                         type="text"
                         className="form-control"
-                        name="cultivationType"
-                        value={editedUser.cultivationType}
+                        name="soil_type"
+                        value={editedUser.soil_type || ""}
                         onChange={handleChange}
                       />
                     ) : (
-                      user.cultivationType
-                    )}
-                  </p>
-
-                  <p>
-                    <strong>Type of Soil:</strong>{" "}
-                    {isEditing ? (
-                      <input
-                        type="text"
-                        className="form-control"
-                        name="soilType"
-                        value={editedUser.soilType}
-                        onChange={handleChange}
-                      />
-                    ) : (
-                      user.soilType
+                      user.soil_type || "Not provided"
                     )}
                   </p>
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Activity Section */}
-            <div className="card p-4 mb-4 shadow-sm">
-              <h3 className="mb-3">YOUR ACTIVITY</h3>
-              <h5>Which fertilizer is produced in summer?</h5>
-              <p>
-                <strong>Ans:</strong> Slow-Release Fertilizer is better in
-                summer.
-              </p>
-              <button className="btn btn-outline-success">Ask Problem?</button>
-            </div>
-
-            {/* Social Media Section */}
-            <div className="card p-4 shadow-sm">
-              <h3 className="mb-3">SOCIAL MEDIA</h3>
-              <div className="d-flex gap-3">
-                <a href="/facebook" className="btn btn-outline-primary">
-                  <i className="bi bi-facebook"></i>
-                </a>
-                <a href="/twitter" className="btn btn-outline-info">
-                  <i className="bi bi-twitter"></i>
-                </a>
-                <a href="/insta" className="btn btn-outline-danger">
-                  <i className="bi bi-instagram"></i>
-                </a>
-              </div>
-            </div>
+          {/* Activity Section */}
+          <div className="card p-4 mb-4 shadow-sm">
+            <h3>Your Activity</h3>
+            <p>Ask questions and share farming knowledge!</p>
+            <button className="btn btn-outline-success">Ask a Question</button>
           </div>
         </div>
       </div>

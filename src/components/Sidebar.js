@@ -15,7 +15,10 @@ const Sidebar = () => {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/profile" activeclass="active">
+          <NavLink
+            to={`/profile/${window.localStorage.getItem("user_id")}`}
+            activeclass="active"
+          >
             Profile
           </NavLink>
         </li>
