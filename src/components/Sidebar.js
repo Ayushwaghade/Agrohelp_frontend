@@ -10,7 +10,7 @@ const Sidebar = () => {
       </div>
       <ul className="nav-links">
         <li>
-          <NavLink exact="true" to="/" activeclass="active">
+          <NavLink  to="/home" activeclass="active">
             Home
           </NavLink>
         </li>

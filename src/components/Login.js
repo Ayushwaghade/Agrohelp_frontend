@@ -29,7 +29,7 @@ const Login = () => {
         localStorage.setItem("token", data.token); // Store token
         localStorage.setItem("user_id", data.userId); // Store user ID
 
-        navigate("/"); // Redirect to Home page
+        navigate("/home"); // Redirect to Home page
       } else {
         alert(data.message || "Invalid email or password. Please try again.");
       }

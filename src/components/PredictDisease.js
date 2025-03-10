@@ -41,19 +41,32 @@ const PredictDisease = () => {
   };
 
   return (
-    <div>
-      <h2>Plant Disease Prediction</h2>
+    <div className="container mt-5">
+    <div className="card shadow-lg p-4 text-center">
+      <h2 className="mb-4">🌿 Plant Disease Prediction</h2>
+
       <form onSubmit={handleSubmit}>
-        <input type="file" accept="image/*" onChange={handleFileChange} />
-        <button type="submit">Predict</button>
+        <div className="mb-3">
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            className="form-control"
+          />
+        </div>
+        <button type="submit" className="btn btn-primary">🔍 Predict</button>
       </form>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+
+      {error && <p className="text-danger mt-3">{error}</p>}
+
       {prediction && (
-        <p>
-          Prediction: <strong>{prediction}</strong>
+        <p className="mt-3">
+          <strong>Prediction:</strong> <span className="text-success">{prediction}</span>
         </p>
       )}
     </div>
+  </div>
+
   );
 };
 

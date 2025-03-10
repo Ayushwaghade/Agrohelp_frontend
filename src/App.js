@@ -16,7 +16,7 @@ const App = () => {
           <Route path="/profile/:userId" element={<Profile />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/postproblem" element={<Home />} />
           <Route path="/cropdoc" element={<Home />} />
           <Route path="/cropopedia" element={<Home />} />
