@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
@@ -6,6 +6,28 @@ const Navbar = () => {
   const token = localStorage.getItem("token");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
+
+  useEffect(() => {
+    const addGoogleTranslateScript = () => {
+      if (!document.getElementById("google-translate-script")) {
+        const script = document.createElement("script");
+        script.id = "google-translate-script";
+        script.src =
+          "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+        script.async = true;
+        document.body.appendChild(script);
+      }
+
+      window.googleTranslateElementInit = () => {
+        new window.google.translate.TranslateElement(
+          { pageLanguage: "en", autoDisplay: false },
+          "google_translate_element"
+        );
+      };
+    };
+
+    addGoogleTranslateScript();
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -27,65 +49,76 @@ const Navbar = () => {
   };
 
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        padding: "10px 20px",
-        background: "#007f1b",
-        color: "#fff",
-      }}
-    >
-      <h2>AgroHelp</h2>
+    <nav className="navbar navbar-expand-lg navbar-dark bg-success px-3">
+      <h2 className="text-light fw-bold">AgroHelp</h2>
 
-      <div>
+      {/* Search Bar */}
+      <div className="d-flex position-relative mx-3">
         <input
           type="text"
+          className="form-control me-2"
           placeholder="Search users or posts..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
-        <button onClick={handleSearch}>Search</button>
+        <button className="btn btn-light" onClick={handleSearch}>
+          Search
+        </button>
+
+        {/* Search Results Dropdown */}
+        {searchResults.length > 0 && (
+          <div
+            className="position-absolute bg-white text-dark border rounded shadow p-2"
+            style={{
+              width: "300px",
+              top: "45px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              zIndex: "1000",
+            }}
+          >
+            <ul className="list-unstyled m-0">
+              {searchResults.map((result, index) => (
+                <li key={index} className="p-2 border-bottom">
+                  {result.type === "user" ? (
+                    <Link
+                      className="text-dark text-decoration-none"
+                      to={`/profile/${result.id}`}
+                    >
+                      {result.name} ({result.district})
+                    </Link>
+                  ) : (
+                    <Link
+                      className="text-dark text-decoration-none"
+                      to={`/post/${result.id}`}
+                    >
+                      {result.title}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
-      {searchResults.length > 0 && (
-        <div
-          style={{
-            position: "absolute",
-            background: "#fff",
-            color: "#000",
-            width: "300px",
-            top: "50px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            border: "1px solid #ccc",
-            borderRadius: "5px",
-            padding: "10px",
-          }}
-        >
-          <ul>
-            {searchResults.map((result, index) => (
-              <li key={index}>
-                {result.type === "user" ? (
-                  <Link to={`/profile/${result.id}`}>
-                    {result.name} ({result.district})
-                  </Link>
-                ) : (
-                  <Link to={`/post/${result.id}`}>{result.title}</Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {/* Google Translate Widget */}
+      <div id="google_translate_element" className="mx-3"></div>
 
-      <div>
+      {/* Login / Logout Section */}
+      <div className="ms-3">
         {token ? (
-          <button onClick={handleLogout}>Logout</button>
+          <button className="btn btn-danger" onClick={handleLogout}>
+            Logout
+          </button>
         ) : (
           <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
+            <Link className="btn btn-outline-light me-2" to="/login">
+              Login
+            </Link>
+            <Link className="btn btn-warning" to="/register">
+              Register
+            </Link>
           </>
         )}
       </div>

@@ -7,9 +7,13 @@ import PostForm from "./Postform";
 import PostList from "./PostList";
 import Cropopedia from "./Cropopedia";
 import PredictDisease from "./PredictDisease";
+import NewsSection from "./NewsSection";
+import WeatherPrediction from "./WeatherPrediction";
+// import BarterTrading from "./BarterTrading";
+
 const HomePage = () => {
-  // const [refresh, setRefresh] = useState(false);
   const location = useLocation();
+
   const renderComponent = () => {
     switch (location.pathname) {
       case "/postproblem":
@@ -20,12 +24,13 @@ const HomePage = () => {
         return <PredictDisease />;
       case "/cropopedia":
         return <Cropopedia />;
+      case "/weather":
+        return <WeatherPrediction />;
+      case "/trade":
+        return <></>;
+
       default:
-        return (
-          <>
-            <h1>404 Page not found</h1>
-          </>
-        ); // Handle unknown routes
+        return <h1>404 Page not found</h1>;
     }
   };
 
@@ -34,9 +39,15 @@ const HomePage = () => {
       <Sidebar />
       <div className="home">
         <Navbar />
-        <h1>Welcome to the Homepage</h1>
-        {renderComponent()}
-        {/* {location.pathname === "/postproblem" ? <PostForm /> : <PostList />} */}
+        <h1 className="text-center my-3">Welcome to the Homepage</h1>
+
+        {/* ✅ Main Content Layout with Flexbox */}
+        <div className="content-container">
+          <div className="main-content">{renderComponent()}</div>
+          <div className="news-section">
+            <NewsSection />
+          </div>
+        </div>
       </div>
     </>
   );

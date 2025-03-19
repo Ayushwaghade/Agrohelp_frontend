@@ -14,6 +14,8 @@ const Profile = () => {
   const [editedUser, setEditedUser] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const [previewImage, setPreviewImage] = useState(null);
+  const [userLevel, setUserLevel] = useState(null);
+  const [userPoints, setUserPoints] = useState(null);
 
   useEffect(() => {
     if (!userId) {
@@ -21,14 +23,21 @@ const Profile = () => {
       return;
     }
 
-    axios
-      .get(`http://localhost:5000/api/profile/${userId}`)
-      .then((response) => {
-        setUser(response.data);
-        setEditedUser(response.data);
-        setPreviewImage(response.data.profile_image || defaultProfilePic);
+    Promise.all([
+      axios.get(`http://localhost:5000/api/profile/${userId}`),
+      axios.get(`http://localhost:5000/api/user-level/${userId}`),
+    ])
+      .then(([profileResponse, levelResponse]) => {
+        setUser(profileResponse.data);
+        setEditedUser(profileResponse.data);
+        setPreviewImage(
+          profileResponse.data.profile_image || defaultProfilePic
+        );
+
+        setUserLevel(levelResponse.data.level);
+        setUserPoints(levelResponse.data.points);
       })
-      .catch((error) => console.error("Error fetching user profile:", error));
+      .catch((error) => console.error("Error fetching data:", error));
   }, [userId]);
 
   const handleEditToggle = () => {
@@ -98,12 +107,16 @@ const Profile = () => {
             style={{ backgroundColor: "#c2deba" }}
           >
             <div className="profile-pic-container">
-              {/* <img src={previewImage} alt="Profile" className="profile-pic" /> */}
               <img
-                src={user.profile_image ? user.profile_image : { previewImage }}
+                src={defaultProfilePic}
                 alt="Profile"
                 className="profile-pic"
               />
+              {/* <img
+                src={user.profile_image ? user.profile_image : { previewImage }}
+                alt="Profile"
+                className="profile-pic"
+              /> */}
 
               {isEditing && (
                 <input
@@ -130,6 +143,21 @@ const Profile = () => {
             </h4>
             <p className="profile-role">{user.role}</p>
 
+            {/* Level Display */}
+            <p className="profile-level">Level {userLevel || 1}</p>
+
+            {/* XP Progress Bar */}
+            <div className="progress" style={{ height: "10px" }}>
+              <div
+                className="progress-bar bg-success"
+                role="progressbar"
+                style={{ width: `${userPoints % 100}%` }} // XP bar based on max 100 XP per level
+                aria-valuenow={userPoints % 100}
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+            <p className="text-muted small">XP: {userPoints % 100} / 100</p>
             {loggedInUserId === userId && (
               <button
                 className="btn btn-outline-primary mt-3"

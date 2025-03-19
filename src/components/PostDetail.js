@@ -103,56 +103,81 @@ const PostDetail = () => {
   if (!post) return <p>Loading post...</p>;
 
   return (
-    <div className="post-detail">
-      <h2>{post.title}</h2>
-      <p>{post.description}</p>
-      {post.image_path && (
-        <img src={`http://localhost:5000/${post.image_path}`} alt="Post" />
-      )}
-      <small>Posted on {new Date(post.created_at).toLocaleString()}</small>
+    <div className="container mt-4">
+      <div className="card shadow p-4">
+        <h2 className="mb-3">{post.title}</h2>
+        <p className="text-muted">{post.description}</p>
 
-      <h3>Comments</h3>
-      {comments.length === 0 ? (
-        <p>No comments yet.</p>
-      ) : (
-        <ul>
-          {comments.map((comment) => (
-            <li key={comment.id}>
-              <strong>User {comment.user_id}:</strong> {comment.content}
-              <div>
-                <button
-                  onClick={() =>
-                    handleVote(comment.id, "upvote", comment.user_id)
-                  }
-                  disabled={comment.user_id === userId} // ✅ Prevent self-voting
-                >
-                  👍 {comment.upvotes}
-                </button>
-                <button
-                  onClick={() =>
-                    handleVote(comment.id, "downvote", comment.user_id)
-                  }
-                  disabled={comment.user_id === userId} // ✅ Prevent self-voting
-                >
-                  👎 {comment.downvotes}
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {userId !== null && ( // ✅ Allow all users except null
-        <form onSubmit={handleCommentSubmit}>
-          <textarea
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Write a comment..."
-            required
+        {post.image_path && (
+          <img
+            src={`http://localhost:5000/${post.image_path}`}
+            alt="Post"
+            className="img-fluid rounded mb-3"
           />
-          <button type="submit">Post Comment</button>
-        </form>
-      )}
+        )}
+
+        <small className="text-secondary">
+          Posted on {new Date(post.created_at).toLocaleString()}
+        </small>
+
+        <hr />
+
+        <h3 className="mt-4">Comments</h3>
+        {comments.length === 0 ? (
+          <p className="text-muted">No comments yet.</p>
+        ) : (
+          <ul className="list-group">
+            {comments.map((comment) => (
+              <li
+                key={comment.id}
+                className="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <strong>User {comment.user_id}:</strong> {comment.content}
+                </div>
+                <div>
+                  <button
+                    className="btn btn-sm btn-outline-success me-2"
+                    onClick={() =>
+                      handleVote(comment.id, "upvote", comment.user_id)
+                    }
+                    disabled={comment.user_id === userId}
+                  >
+                    👍 {comment.upvotes}
+                  </button>
+                  <button
+                    className="btn btn-sm btn-outline-danger"
+                    onClick={() =>
+                      handleVote(comment.id, "downvote", comment.user_id)
+                    }
+                    disabled={comment.user_id === userId}
+                  >
+                    👎 {comment.downvotes}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {userId !== null && (
+          <form onSubmit={handleCommentSubmit} className="mt-4">
+            <div className="mb-3">
+              <textarea
+                className="form-control"
+                rows="3"
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                placeholder="Write a comment..."
+                required
+              />
+            </div>
+            <button type="submit" className="btn btn-primary">
+              Post Comment
+            </button>
+          </form>
+        )}
+      </div>
     </div>
   );
 };

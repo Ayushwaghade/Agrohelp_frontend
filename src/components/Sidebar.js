@@ -38,8 +38,8 @@ const Sidebar = () => {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/contact" activeclass="active">
-            Contact Us
+          <NavLink to="/weather" activeclass="active">
+            Weather Prediction
           </NavLink>
         </li>
         <li>
